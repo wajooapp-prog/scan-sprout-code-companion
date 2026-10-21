@@ -26,7 +26,7 @@ function lum(hex: string) {
   const c = hex.replace("#", "").match(/../g)!.map((x) => { const v = parseInt(x, 16) / 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; });
   return 0.2126 * (c[0] ?? 0) + 0.7152 * (c[1] ?? 0) + 0.0722 * (c[2] ?? 0);
 }
-export function contrast(a: string, b: string) { const la = lum(a), lb = lum(b); const x = Math.max(la, lb), y = Math.min(la, lb); return (x + 0.05) / (y + 0.05); }
+function contrast(a: string, b: string) { const la = lum(a), lb = lum(b); const x = Math.max(la, lb), y = Math.min(la, lb); return (x + 0.05) / (y + 0.05); }
 
 function build(t: T, f: Record<string, string>): { value?: string; error?: string } {
   const v = (k: string) => (f[k] ?? "").trim();
