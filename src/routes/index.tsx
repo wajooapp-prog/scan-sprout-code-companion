@@ -71,7 +71,7 @@ function Home() {
       if (!devices.length) {
         try { devices = await m.Html5Qrcode.getCameras(); setCams(devices); } catch {}
       }
-      const cfg = devices.length > 1 && idx > 0 ? devices[idx % devices.length].id : { facingMode: "environment" };
+      const cfg = devices.length > 1 && idx > 0 ? devices[idx % devices.length]!.id : { facingMode: "environment" };
       await inst.start(cfg, { fps: 12, qrbox: (w: number, h: number) => { const s = Math.floor(Math.min(w, h) * 0.7); return { width: s, height: s }; } },
         async (text: string, res: any) => {
           found(text, res?.result?.format?.formatName ?? "QR_CODE");

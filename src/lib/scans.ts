@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 
-export type Scan = { id: string; text: string; format: string; at: number; fav?: boolean };
+export type Scan = { id: string; text: string; format: string; at: number; fav?: boolean | undefined };
 export type Kind = "Link" | "Wi-Fi" | "Contact" | "Email" | "Phone" | "SMS" | "Event" | "Location" | "Product" | "Text";
 
 const KEY = "scanease-history";

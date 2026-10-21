@@ -24,9 +24,9 @@ const esc = (s: string) => s.replace(/([\\;,:"])/g, "\\$1");
 
 function lum(hex: string) {
   const c = hex.replace("#", "").match(/../g)!.map((x) => { const v = parseInt(x, 16) / 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; });
-  return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+  return 0.2126 * (c[0] ?? 0) + 0.7152 * (c[1] ?? 0) + 0.0722 * (c[2] ?? 0);
 }
-export function contrast(a: string, b: string) { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m); return (x + 0.05) / (y + 0.05); }
+export function contrast(a: string, b: string) { const la = lum(a), lb = lum(b); const x = Math.max(la, lb), y = Math.min(la, lb); return (x + 0.05) / (y + 0.05); }
 
 function build(t: T, f: Record<string, string>): { value?: string; error?: string } {
   const v = (k: string) => (f[k] ?? "").trim();
@@ -37,7 +37,7 @@ function build(t: T, f: Record<string, string>): { value?: string; error?: strin
       try { const p = new URL(u); if (!p.hostname.includes(".")) throw 0; return { value: u }; } catch { return { error: "Enter a valid web address, like example.com" }; }
     }
     case "Text": return v("text") ? { value: v("text") } : {};
-    case "Wi-Fi": return v("ssid") ? { value: `WIFI:T:${f.sec || "WPA"};S:${esc(v("ssid"))};P:${esc(v("pass"))};;` } : {};
+    case "Wi-Fi": return v("ssid") ? { value: `WIFI:T:${f["sec"] || "WPA"};S:${esc(v("ssid"))};P:${esc(v("pass"))};;` } : {};
     case "Email": {
       if (!v("email")) return {};
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v("email"))) return { error: "Enter a valid email address" };
@@ -127,7 +127,7 @@ function Create() {
           ))}
           {t === "Wi-Fi" && (
             <label className="block text-sm font-medium">Security
-              <select className={`${input} mt-1`} value={f.sec} onChange={(e) => setF({ ...f, sec: e.target.value })}>
+              <select className={`${input} mt-1`} value={f["sec"]} onChange={(e) => setF({ ...f, sec: e.target.value })}>
                 <option value="WPA">WPA/WPA2/WPA3</option><option value="WEP">WEP</option><option value="nopass">None</option>
               </select>
             </label>
