@@ -114,6 +114,11 @@ function Home() {
 
   return (
     <div className="mx-auto max-w-xl space-y-6">
+      <header className="space-y-1">
+        <h1 className="text-2xl font-bold">QR &amp; Barcode Scanner</h1>
+        <p className="text-sm text-muted-foreground">ScanEase reads QR codes and product barcodes with your camera or a photo, right in your browser.</p>
+      </header>
+
       {onboard && (
         <div className="relative rounded-2xl border border-primary/40 bg-accent/40 p-4 text-sm">
           <button aria-label="Dismiss tips" onClick={() => { setOnboard(false); localStorage.setItem("scanease-onboarded", "1"); }} className="absolute right-2 top-2 rounded p-1 hover:bg-secondary"><X className="h-4 w-4" /></button>
