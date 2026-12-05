@@ -79,7 +79,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
   head: () => ({
     meta: [
       { charSet: "utf-8" },
-      { name: "viewport", content: "width=device-width, initial-scale=1" },
+      { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover" },
       { title: "ScanEase — QR & Barcode Scanner" },
       { name: "description", content: "Scan and create QR codes and barcodes in your browser." },
             { property: "og:title", content: "ScanEase" },
